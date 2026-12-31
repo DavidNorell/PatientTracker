@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PatientTracker.ViewModels"
+             x:Class="PatientTracker.Views.PatientView"
+             x:DataType="vm:PatientViewModel">
+  <DockPanel Margin="10">
+    <StackPanel>
+      <TextBlock Text="{Binding Patient.FirstName}" />
+      <TextBlock Text="{Binding Patient.LastName}" />
+    </StackPanel>
+    <TabControl Margin="5">
+      <!-- Test result tab -->
+      <TabItem Header="Overview">
+        <DockPanel Margin="10">
+          <TextBlock Text="{Binding Patient.FirstName}" />
+          <TextBlock Text="{Binding Patient.LastName}" />
+          <TextBlock Text="{Binding Patient.Status}" />
+          <TextBlock Text="{Binding Patient.Email}" />
+          <TextBlock Text="{Binding Patient.Phone}" />
+          <TextBlock Text="{Binding Patient.SocialNumber}" />
+          <TextBlock Text="{Binding Patient.CreatedAt}" />
+          <TextBlock Text="{Binding Patient.LastUpdated}" />
+        </DockPanel>
+      </TabItem>
+      <!-- Test result tab -->
+      <TabItem Header="Test Results">
+        <DockPanel Margin="10">
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
+            <TextBox Width="200" PlaceholderText="Test type" />
+            <TextBox Width="100" PlaceholderText="Result value" />
+            <Button Content="Add" Command="{Binding AddTestResultCommand}" />
+            <Button Content="Update"
+                    Command="{Binding UpdateTestResultCommand}"
+                    IsVisible="{Binding #TestResultList.SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <Button Content="Delete"
+                    Command="{Binding DeleteTestResultCommand}"
+                    IsVisible="{Binding #TestResultList.SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <Button Content="Refresh" Command="{Binding RefreshTestResultsCommand}" />
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="{Binding TestResultErrorText}" Foreground="RED" />
+          </StackPanel>
+
+          <!-- Bottom: data grid -->
+          <TableView x:Name="TestResultList"
+                     ItemsSource="{Binding TestResults}"
+                     SelectedItem="{Binding SelectedTestResult}">
+            <TableView.Columns>
+              <TableViewColumn Header="ID" Binding="{Binding Id}" Width="90" />
+              <TableViewColumn Header="Type" Binding="{Binding TestType}" Width="*" />
+              <TableViewColumn Header="Result" Binding="{Binding ResultValue}" Width="90" />
+              <TableViewColumn Header="Created"
+                               Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
+                               Width="160" />
+            </TableView.Columns>
+          </TableView>
+        </DockPanel>
+      </TabItem>
+
+      <!-- Vaccinations tab -->
+      <TabItem Header="Vaccinations">
+        <DockPanel Margin="10">
+          <TableView x:Name="VacctionsList"
+                     ItemsSource="{Binding Vaccinations}"
+                     SelectedItem="{Binding SelectedVaccination}">
+            <TableView.Columns>
+              <TableViewColumn Header="ID" Binding="{Binding Id}" Width="90" />
+              <TableViewColumn Header="HandlerId" Binding="{Binding HandlerId}" Width="*" />
+              <TableViewColumn Header="VaccineId" Binding="{Binding VaccineId}" Width="*" />
+              <TableViewColumn Header="Administered At"
+                               Binding="{Binding CreatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}"
+                               Width="160" />
+            </TableView.Columns>
+          </TableView>
+        </DockPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</UserControl>

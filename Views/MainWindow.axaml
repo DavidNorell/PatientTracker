@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PatientTracker.ViewModels"
+        xmlns:views="using:PatientTracker.Views"
+        x:Class="PatientTracker.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Patient Tracker"
+        Width="1000"
+        Height="750">
+  <DockPanel>
+    <Button DockPanel.Dock="Top"
+            Content="← Back"
+            IsVisible="{Binding CanGoBack}"
+            Command="{Binding GoBackCommand}" />
+    <ContentControl Content="{Binding CurrentPage}">
+      <ContentControl.DataTemplates>
+        <DataTemplate DataType="vm:PatientListViewModel">
+          <views:PatientListView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:PatientViewModel">
+          <views:PatientView />
+        </DataTemplate>
+      </ContentControl.DataTemplates>
+    </ContentControl>
+  </DockPanel>
+</Window>

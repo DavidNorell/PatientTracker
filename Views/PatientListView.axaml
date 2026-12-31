@@ -1,0 +1,24 @@
+<!-- MainView.axaml -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PatientTracker.ViewModels"
+             x:Class="PatientTracker.Views.PatientListView"
+             x:DataType="vm:PatientListViewModel">
+  <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
+      <!-- <TextBox Width="200" Text="{Binding SearchInput}" PlaceholderText="Patient id, name," /> -->
+      <Button Content="Go to patient" Command="{Binding GoToPatientCommand}" IsVisible="{Binding PatientIsSelected}" />
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8">
+      <TextBlock Text="{Binding PatientErrorText}" Foreground="RED" />
+    </StackPanel>
+    <TableView x:Name="PatientList" ItemsSource="{Binding Patients}" SelectedItem="{Binding SelectedPatient}">
+      <TableView.Columns>
+        <TableViewColumn Header="ID" Binding="{Binding Id}" Width="100" />
+        <TableViewColumn Header="First name" Binding="{Binding FirstName}" Width="*" />
+        <TableViewColumn Header="Last name" Binding="{Binding LastName}" Width="*" />
+        <TableViewColumn Header="Status" Binding="{Binding Status.DisplayName}" Width="150" />
+      </TableView.Columns>
+    </TableView>
+  </DockPanel>
+</UserControl>

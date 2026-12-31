@@ -1,0 +1,39 @@
+# database container - uses environemt variables in '.env'
+services:
+  # oracle database
+  oracle:
+    image: gvenzl/oracle-free:latest
+    ports:
+      - 1521:1521
+    volumes:
+      - ./db/connect_healthcheck.sh:/healthcheck.sh:ro
+      - ./db/startup:/container-entrypoint.d:ro
+    environment:
+      - APP_USER=${APP_USER}
+      - APP_USER_PASSWORD=${APP_USER_PASSWORD}
+      - ORACLE_PASSWORD=${ORACLE_PASSWORD}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+      start_interval: 5s
+
+  # flyway db migration handler
+  flyway:
+    image: flyway/flyway:latest
+    environment:
+      - FLYWAY_PLACEHOLDERS_APP_USER=${APP_USER}
+    command: >
+      -url=jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+      -user=${APP_USER}
+      -password=${APP_USER_PASSWORD}
+      -locations=filesystem:/flyway/sql
+      migrate
+    volumes:
+      - ./db/migrations:/flyway/sql
+    depends_on:
+      oracle:
+        condition: service_healthy
+    restart: no
